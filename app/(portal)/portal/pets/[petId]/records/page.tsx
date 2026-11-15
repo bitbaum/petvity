@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useParams } from "next/navigation";
 import {
   Plus,
@@ -293,15 +294,18 @@ export default function HealthRecordsPage() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="form-label">
-                {t("recordsNotesLabel")}
-                <span className="text-[var(--muted)] font-normal ms-1">{t("listOptional")}</span>
-              </label>
-              <textarea
-                className="form-input min-h-[80px] resize-y"
+              <DictationField
+                label={
+                  <>
+                    {t("recordsNotesLabel")}
+                    <span className="text-[var(--muted)] font-normal ms-1">
+                      {t("listOptional")}
+                    </span>
+                  </>
+                }
                 placeholder={t("recordsNotesPlaceholder")}
                 value={form.notes}
-                onChange={(e) => field("notes", e.target.value)}
+                onValueChange={(v) => field("notes", v)}
               />
             </div>
 

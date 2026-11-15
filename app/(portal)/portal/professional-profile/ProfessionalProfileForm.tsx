@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState } from "react";
 import { CheckCircle, Save } from "lucide-react";
 import PageHeader from "@/components/portal/PageHeader";
@@ -174,9 +175,8 @@ export default function ProfessionalProfileForm({ role, initialData }: Props) {
             {t("profAbout")}
           </h2>
           <div>
-            <label className="form-label">{t("petBioLabel")}</label>
-            <textarea
-              className="form-input min-h-[100px] resize-y"
+            <DictationField
+              label={t("petBioLabel")}
               placeholder={
                 isVet
                   ? t("profVetBioPlaceholder")
@@ -185,10 +185,10 @@ export default function ProfessionalProfileForm({ role, initialData }: Props) {
                     : t("profSitterBioPlaceholder")
               }
               value={isVet ? vetForm.bio : sitterForm.bio}
-              onChange={(e) =>
+              onValueChange={(v) =>
                 isVet
-                  ? setVetForm((f) => ({ ...f, bio: e.target.value }))
-                  : setSitterForm((f) => ({ ...f, bio: e.target.value }))
+                  ? setVetForm((f) => ({ ...f, bio: v }))
+                  : setSitterForm((f) => ({ ...f, bio: v }))
               }
             />
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -225,11 +226,10 @@ function CartDrawer({
                   onChange={(e) => onShip({ shippingPhone: e.target.value })}
                 />
               </div>
-              <textarea
-                className="form-input min-h-[60px] resize-none text-sm"
+              <DictationField
                 placeholder={t("shopOrderNotes")}
                 value={notes}
-                onChange={(e) => onNotes(e.target.value)}
+                onValueChange={(v) => onNotes(v)}
               />
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm text-[var(--muted)]">{t("shopTotal")}</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -213,16 +214,17 @@ export function HealthLogForm({
 
       {/* Notes */}
       <div className="card p-5">
-        <label className="form-label">
-          {t("logNotes")}{" "}
-          <span className="text-[var(--faint)] font-normal">{t("notesOptional")}</span>
-        </label>
-        <textarea
+        <DictationField
+          label={
+            <>
+              {t("logNotes")}{" "}
+              <span className="text-[var(--faint)] font-normal">{t("notesOptional")}</span>
+            </>
+          }
           rows={3}
           value={form.notes}
-          onChange={(e) => setForm({ ...form, notes: e.target.value })}
+          onValueChange={(v) => setForm({ ...form, notes: v })}
           placeholder={t("notesPlaceholder")}
-          className="form-input resize-none"
         />
       </div>
 

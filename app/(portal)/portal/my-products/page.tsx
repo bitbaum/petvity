@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { Store, Plus, Pencil, X, Eye, EyeOff, ShoppingBag } from "lucide-react";
@@ -161,13 +162,10 @@ export default function MyProductsPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[var(--ink2)] mb-1">
-                  {t("myProductsDescLabel")}
-                </label>
-                <textarea
-                  className="form-input min-h-[80px]"
+                <DictationField
+                  label={t("myProductsDescLabel")}
                   value={form.description}
-                  onChange={(e) => field("description", e.target.value)}
+                  onValueChange={(v) => field("description", v)}
                   placeholder={t("myProductsDescPlaceholder")}
                 />
               </div>

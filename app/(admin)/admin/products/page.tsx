@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useEffect } from "react";
 import { Plus, Package, Pencil, X, Eye, EyeOff } from "lucide-react";
 import { PRODUCT_CATEGORY_OPTIONS, productCategoryLabel } from "@/lib/config/products";
@@ -156,13 +157,15 @@ export default function AdminProductsPage() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="form-label">
-                Description <span className="text-[var(--muted)] font-normal ms-1">(optional)</span>
-              </label>
-              <textarea
-                className="form-input min-h-[80px] resize-y"
+              <DictationField
+                label={
+                  <>
+                    Description{" "}
+                    <span className="text-[var(--muted)] font-normal ms-1">(optional)</span>
+                  </>
+                }
                 value={form.description}
-                onChange={(e) => field("description", e.target.value)}
+                onValueChange={(v) => field("description", v)}
                 placeholder="Describe the product…"
               />
             </div>

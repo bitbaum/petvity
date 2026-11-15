@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -819,12 +820,11 @@ function BookingModal({
             )}
 
             <div>
-              <label className="form-label">{t("findBookingNotesLabel")}</label>
-              <textarea
-                className="form-input min-h-[72px] resize-none"
+              <DictationField
+                label={t("findBookingNotesLabel")}
                 placeholder={t("findBookingNotesPlaceholder")}
                 value={notes}
-                onChange={(e) => setNotes(e.target.value)}
+                onValueChange={(v) => setNotes(v)}
               />
             </div>
 

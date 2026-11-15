@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useCallback, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -205,15 +206,16 @@ export default function ListForAdoptionPage() {
 
           {/* Description */}
           <div>
-            <label className="form-label">
-              {t("listAdoptAbout", { name: pet.name })}
-              <span className="text-[var(--muted)] font-normal ms-1">{t("listOptional")}</span>
-            </label>
-            <textarea
-              className="form-input min-h-[120px] resize-y"
+            <DictationField
+              label={
+                <>
+                  {t("listAdoptAbout", { name: pet.name })}
+                  <span className="text-[var(--muted)] font-normal ms-1">{t("listOptional")}</span>
+                </>
+              }
               placeholder={t("listAdoptAboutPlaceholder", { name: pet.name })}
               value={form.description}
-              onChange={(e) => field("description", e.target.value)}
+              onValueChange={(v) => field("description", v)}
             />
           </div>
 

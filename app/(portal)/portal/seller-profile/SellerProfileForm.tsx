@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Globe, Phone, MapPin, Package, ToggleRight } from "lucide-react";
@@ -116,13 +117,12 @@ export default function SellerProfileForm({ initialData, userName }: Props) {
 
         {/* Bio */}
         <div>
-          <label className="form-label">{t("sellerBioLabel")}</label>
-          <textarea
+          <DictationField
+            label={t("sellerBioLabel")}
             rows={3}
             value={form.bio}
-            onChange={(e) => patch({ bio: e.target.value })}
+            onValueChange={(v) => patch({ bio: v })}
             placeholder={t("sellerBioPlaceholder")}
-            className="form-input resize-none"
           />
         </div>
 

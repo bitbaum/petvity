@@ -4,6 +4,12 @@ What changed for the people using Petvity, newest first. Fixes carry the same
 weight as features. Rendered at
 [petvity.orangecat.ch/en/changelog](https://petvity.orangecat.ch/en/changelog).
 
+## 2026-11-15
+
+### Added
+
+- **Speak instead of type.** Every place you write words — pet bios, health-log, vaccination, medication and record notes, booking notes and comments, adoption listings and applications, shop and checkout notes, seller and professional bios, time-off reasons, and the admin blog and product forms — now has a microphone.
+
 ## 2026-10-02
 
 ### Added

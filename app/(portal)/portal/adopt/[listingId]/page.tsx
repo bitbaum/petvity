@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -392,28 +393,34 @@ export default function ListingDetailPage() {
               </div>
 
               <div>
-                <label className="form-label">
-                  {t("listingExperienceLabel")}
-                  <span className="text-[var(--muted)] font-normal ms-1">{t("listOptional")}</span>
-                </label>
-                <textarea
-                  className="form-input min-h-[80px] resize-y"
+                <DictationField
+                  label={
+                    <>
+                      {t("listingExperienceLabel")}
+                      <span className="text-[var(--muted)] font-normal ms-1">
+                        {t("listOptional")}
+                      </span>
+                    </>
+                  }
                   placeholder={t("listingExperiencePlaceholder")}
                   value={form.experience}
-                  onChange={(e) => setForm((f) => ({ ...f, experience: e.target.value }))}
+                  onValueChange={(v) => setForm((f) => ({ ...f, experience: v }))}
                 />
               </div>
 
               <div>
-                <label className="form-label">
-                  {t("listingMessageLabel")}
-                  <span className="text-[var(--muted)] font-normal ms-1">{t("listOptional")}</span>
-                </label>
-                <textarea
-                  className="form-input min-h-[80px] resize-y"
+                <DictationField
+                  label={
+                    <>
+                      {t("listingMessageLabel")}
+                      <span className="text-[var(--muted)] font-normal ms-1">
+                        {t("listOptional")}
+                      </span>
+                    </>
+                  }
                   placeholder={t("listingMessagePlaceholder", { name: listing.pet.name })}
                   value={form.message}
-                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                  onValueChange={(v) => setForm((f) => ({ ...f, message: v }))}
                 />
               </div>
 
