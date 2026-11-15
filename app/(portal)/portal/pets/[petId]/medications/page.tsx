@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useParams } from "next/navigation";
 import { Plus, Pill, X, Check, Clock, Ban, Pencil, Trash2, Search } from "lucide-react";
 import { formatDateShort } from "@/lib/utils/format";
@@ -306,15 +307,18 @@ export default function MedicationsPage() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="form-label">
-                {t("logNotes")}{" "}
-                <span className="text-[var(--muted)] font-normal ms-1">{t("listOptional")}</span>
-              </label>
-              <textarea
-                className="form-input min-h-[80px] resize-y"
+              <DictationField
+                label={
+                  <>
+                    {t("logNotes")}{" "}
+                    <span className="text-[var(--muted)] font-normal ms-1">
+                      {t("listOptional")}
+                    </span>
+                  </>
+                }
                 placeholder={t("medsNotesPlaceholder")}
                 value={form.notes}
-                onChange={(e) => field("notes", e.target.value)}
+                onValueChange={(v) => field("notes", v)}
               />
             </div>
 

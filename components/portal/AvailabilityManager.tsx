@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useEffect, useState } from "react";
 import { CalendarOff, Plus, Trash2 } from "lucide-react";
 import { formatDateShort } from "@/lib/utils/format";
@@ -110,14 +111,13 @@ export default function AvailabilityManager() {
           />
         </div>
         <div className="flex-1 min-w-[160px]">
-          <label className="form-label">{t("availabilityReason")}</label>
-          <input
-            type="text"
-            className="form-input text-sm"
+          <DictationField
+            label={t("availabilityReason")}
+            multiline={false}
             placeholder={t("availabilityReasonPlaceholder")}
             value={reason}
             maxLength={200}
-            onChange={(e) => setReason(e.target.value)}
+            onValueChange={setReason}
           />
         </div>
         <button

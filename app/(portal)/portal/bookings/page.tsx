@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useCallback, useEffect, useTransition } from "react";
 import { CalendarCheck, Clock, CheckCircle, XCircle, ChevronDown, Star, X } from "lucide-react";
 import { BOOKING_STATUS_CONFIG } from "@/lib/config/orders";
@@ -416,12 +417,11 @@ function ReviewModal({
           </div>
 
           <div>
-            <label className="form-label">{t("bookingsCommentLabel")}</label>
-            <textarea
-              className="form-input min-h-[88px] resize-none"
+            <DictationField
+              label={t("bookingsCommentLabel")}
               placeholder={t("bookingsCommentPlaceholder")}
               value={comment}
-              onChange={(e) => setComment(e.target.value)}
+              onValueChange={(v) => setComment(v)}
               maxLength={1000}
             />
           </div>

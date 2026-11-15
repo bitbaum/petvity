@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { SEX_OPTIONS, getBreedOptions } from "@/lib/config/species";
 import type { SpeciesId, SexId } from "@/lib/config/species";
 import { useTranslations } from "next-intl";
@@ -124,21 +125,22 @@ export function PetBioField({
   const t = useTranslations("portal");
   return (
     <div>
-      <label className="form-label">
-        {t("petBioLabel")}
-        {markOptional ? (
+      <DictationField
+        label={
           <>
-            {" "}
-            <span className="text-[var(--faint)] font-normal">{t("listOptional")}</span>
+            {t("petBioLabel")}
+            {markOptional ? (
+              <>
+                {" "}
+                <span className="text-[var(--faint)] font-normal">{t("listOptional")}</span>
+              </>
+            ) : null}
           </>
-        ) : null}
-      </label>
-      <textarea
+        }
         rows={3}
         value={form.bio}
-        onChange={(e) => onChange({ bio: e.target.value })}
+        onValueChange={(v) => onChange({ bio: v })}
         placeholder={placeholder}
-        className="form-input resize-none"
       />
     </div>
   );

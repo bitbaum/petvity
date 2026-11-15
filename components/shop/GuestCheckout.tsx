@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -361,12 +362,11 @@ export default function GuestCheckout({ locale }: { locale: string }) {
           value={form.shippingPhone}
           onChange={(e) => set({ shippingPhone: e.target.value })}
         />
-        <textarea
-          className="form-input min-h-[64px] resize-none"
+        <DictationField
           placeholder={t("checkoutNotes")}
-          aria-label={t("checkoutNotes")}
+          ariaLabel={t("checkoutNotes")}
           value={form.notes}
-          onChange={(e) => set({ notes: e.target.value })}
+          onValueChange={(v) => set({ notes: v })}
         />
 
         {error && <p className="alert-error text-sm">{error}</p>}

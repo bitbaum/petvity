@@ -5,6 +5,7 @@ import { APP, APP_URL } from "@/lib/config/app";
 import { fontVariables } from "@/lib/fonts";
 import { getLocale } from "next-intl/server";
 import { LOCALE_CONFIG, type LocaleCode } from "@/lib/config/locales";
+import "@bitbaum/chatkit/styles.css";
 import "./globals.css";
 
 const TITLE = `${APP.name} — The global platform for pet care`;

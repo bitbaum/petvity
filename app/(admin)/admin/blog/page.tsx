@@ -1,5 +1,6 @@
 "use client";
 
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useState, useEffect } from "react";
 import { Plus, Pencil, X, Eye, EyeOff, Trash2, ExternalLink, FileText } from "lucide-react";
 import PageHeader from "@/components/portal/PageHeader";
@@ -208,16 +209,17 @@ export default function AdminBlogPage() {
             </div>
 
             <div>
-              <label className="form-label">
-                Excerpt{" "}
-                <span className="text-[var(--muted)] font-normal ms-1">
-                  — shown on the index and in search results
-                </span>
-              </label>
-              <textarea
-                className="form-input min-h-[70px] resize-y"
+              <DictationField
+                label={
+                  <>
+                    Excerpt{" "}
+                    <span className="text-[var(--muted)] font-normal ms-1">
+                      — shown on the index and in search results
+                    </span>
+                  </>
+                }
                 value={form.excerpt}
-                onChange={(e) => setForm((f) => ({ ...f, excerpt: e.target.value }))}
+                onValueChange={(v) => setForm((f) => ({ ...f, excerpt: v }))}
                 required
                 maxLength={500}
               />
@@ -225,11 +227,11 @@ export default function AdminBlogPage() {
             </div>
 
             <div>
-              <label className="form-label">Body</label>
-              <textarea
-                className="form-input min-h-[280px] resize-y font-mono text-sm"
+              <DictationField
+                label="Body"
+                rows={12}
                 value={form.body}
-                onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))}
+                onValueChange={(v) => setForm((f) => ({ ...f, body: v }))}
                 required
                 placeholder={FORMAT_HINT}
               />
