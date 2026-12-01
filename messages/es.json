@@ -1122,7 +1122,7 @@
     "emotAnxietyDesc": "Tranquilo vs. estresado. La alta ansiedad es un indicador clave de necesidades insatisfechas o miedo.",
     "emotSocializationDesc": "Interacción con personas y otros animales. La retirada puede ser una señal de salud temprana.",
     "breedsTitle": "Razas de {species} compatibles",
-    "breedsDesc": "Comienza con una raza de la lista o selecciona Mixto/Otro — los rangos de salud se ajustan automáticamente.",
+    "breedsDesc": "Empieza con una raza de la lista de abajo o selecciona «Mixto / Otro»: los rangos de salud se ajustan automáticamente a la especie de tu {species}.",
     "tipsTitle": "Consejos de monitoreo de salud del {species}",
     "tipsDesc": "Qué vigilar al rastrear la salud de tu {species}.",
     "dogBlurb": "Los perros son animales muy expresivos cuyo estado de ánimo, energía y condición corporal cambian visiblemente día a día. El seguimiento constante permite detectar pérdida de peso, letargo o ansiedad antes de que sea urgente una visita al veterinario.",

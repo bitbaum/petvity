@@ -1122,7 +1122,7 @@
     "emotAnxietyDesc": "Entspannt vs. gestresst. Hohe Angst ist ein wichtiger Indikator für unerfüllte Bedürfnisse oder Angst.",
     "emotSocializationDesc": "Interaktion mit Menschen und anderen Tieren. Rückzug kann ein frühes Gesundheitssignal sein.",
     "breedsTitle": "Unterstützte {species}-Rassen",
-    "breedsDesc": "Wähle eine Rasse aus der Liste oder Mischling/Sonstige — die Gesundheitsbereiche passen sich automatisch an.",
+    "breedsDesc": "Wähle unten eine Rasse aus der Liste oder „Mischling / Sonstige“ — die Gesundheitsbereiche passen sich automatisch an die Tierart {species, select, hund {deines Hundes} katze {deiner Katze} pferd {deines Pferdes} vogel {deines Vogels} kaninchen {deines Kaninchens} meerschweinchen {deines Meerschweinchens} hamster {deines Hamsters} reptil {deines Reptils} fisch {deines Fisches} other {deines Haustiers}} an.",
     "tipsTitle": "Gesundheitsüberwachung für {species}",
     "tipsDesc": "Was du beim Tracken der Gesundheit deines {species} beachten solltest.",
     "dogBlurb": "Hunde sind sehr ausdrucksstarke Tiere, deren Stimmung, Energie und Körperzustand sich täglich sichtbar verändert. Konsequentes Tracken ermöglicht es, Gewichtsverlust, Lethargie oder Angst zu erkennen, bevor ein Tierarztbesuch dringend wird.",

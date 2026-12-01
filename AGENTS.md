@@ -78,7 +78,7 @@ pnpm db:generate  # versioned migration after schema.ts edits — COMMIT the dri
 pnpm db:push      # local dev DBs ONLY — never push schema to prod by hand
 pnpm db:studio    # Drizzle Studio
 pnpm test         # vitest
-pnpm verify       # format check + lint + typecheck + CSS-var check + test — the pre-done gate (mirrors CI)
+pnpm verify       # format check + lint + typecheck + CSS-var check + test + message check (langkit) — the pre-done gate (mirrors CI)
 ```
 
 CI (`.github/workflows/ci.yml`) runs `verify` plus `pnpm build`; the build is

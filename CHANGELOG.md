@@ -4,6 +4,12 @@ What changed for the people using Petvity, newest first. Fixes carry the same
 weight as features. Rendered at
 [petvity.orangecat.ch/en/changelog](https://petvity.orangecat.ch/en/changelog).
 
+## 2026-12-01
+
+### Fixed
+
+- **Translations read correctly.** Korean shop search shows the words you searched for instead of a placeholder; the species guide names your pet's species in German, Spanish, French, Japanese, Korean and Turkish; Arabic counts use the right form for two, three to ten and eleven or more; French says "1 jour" and "1 vaccination" where it needs the singular.
+
 ## 2026-11-15
 
 ### Added
