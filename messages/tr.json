@@ -1122,7 +1122,7 @@
     "emotAnxietyDesc": "Sakin vs. stresli. Yüksek anksiyete, karşılanmamış ihtiyaçların veya korkunun önemli bir göstergesidir.",
     "emotSocializationDesc": "İnsanlar ve diğer hayvanlarla etkileşim. Çekilme erken bir sağlık sinyali olabilir.",
     "breedsTitle": "Desteklenen {species} ırkları",
-    "breedsDesc": "Aşağıdaki listeden bir ırk seçin veya Karışık/Diğer'i seçin — sağlık aralıkları otomatik olarak ayarlanır.",
+    "breedsDesc": "Aşağıdaki listeden bir ırk seçin veya Karışık/Diğer'i seçin — sağlık aralıkları evcil hayvanınızın türüne ({species}) göre otomatik olarak ayarlanır.",
     "tipsTitle": "{species} sağlık takip ipuçları",
     "tipsDesc": "{species} sağlığını takip ederken dikkat edilmesi gerekenler.",
     "dogBlurb": "Köpekler, ruh hali, enerjisi ve vücut kondisyonu günden güne belirgin şekilde değişen son derece ifadeli hayvanlardır. Sürekli takip, acil bir veteriner ziyareti gerekmeden önce kilo kaybı, uyuşukluk veya anksiyeteyi tespit etmenizi sağlar.",
