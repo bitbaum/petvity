@@ -9,7 +9,7 @@ const BRAND_FEATURES = [
   { icon: Heart, text: "Emotional wellbeing scores" },
   { icon: Syringe, text: "Vaccination reminders" },
   { icon: BarChart3, text: "Wellness trends over time" },
-  { icon: Globe, text: "9 languages, global community" },
+  { icon: Globe, text: "9 languages" },
 ];
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -69,7 +69,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           {/* Trust */}
           <div className="pt-5 border-t border-[var(--hairline)]">
             <p className="text-[var(--mist-dark)] text-xs tracking-wide">
-              Multi-species · 9 languages · GDPR compliant
+              Multi-species · 9 languages · Hosted in the EU
             </p>
           </div>
         </div>

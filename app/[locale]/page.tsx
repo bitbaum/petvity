@@ -42,7 +42,8 @@ export default async function HomePage({ params }: Params) {
     { icon: Heart, title: t("benefitAdoptTitle"), desc: t("benefitAdoptDesc") },
   ];
 
-  const freeItems = [t("trustUnlimitedPets"), t("trustNoCreditCard"), t("trustCancelAnytime")];
+  // No "cancel anytime": the plan is free, there is nothing to cancel.
+  const freeItems = [t("trustUnlimitedPets"), t("trustNoCreditCard")];
 
   const orgSchema = {
     "@context": "https://schema.org",
