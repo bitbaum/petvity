@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: `What cookies ${APP.name} uses and why.`,
 };
 
-const EFFECTIVE_DATE = "October 2, 2026";
+const EFFECTIVE_DATE = "December 28, 2026";
 
 export default function CookiePolicyPage() {
   return (
@@ -24,19 +24,13 @@ export default function CookiePolicyPage() {
       <h3>Authentication (strictly necessary)</h3>
       <ul>
         <li>
-          <code>__Secure-authjs.session-token</code> — your signed-in session. HttpOnly, Secure,
-          SameSite=Lax. Cleared on sign-out.
+          <code>__Secure-petvity.session_token</code> — your signed-in session. HttpOnly, Secure,
+          SameSite=Lax. Lasts 14 days; cleared on sign-out.
         </li>
         <li>
-          <code>__Host-authjs.csrf-token</code> — CSRF protection for authentication endpoints.
-        </li>
-        <li>
-          <code>__Secure-authjs.callback-url</code> — preserves your intended destination across the
-          login flow.
-        </li>
-        <li>
-          <code>__Secure-authjs.pkce.code_verifier</code>, <code>__Secure-authjs.state</code> — only
-          while you sign in with OrangeCat; they protect that sign-in and expire after 15 minutes.
+          Other cookies whose names start with <code>__Secure-petvity.</code> — set only while a
+          sign-in is in progress (for example with OrangeCat, Google or GitHub); they protect that
+          sign-in and are short-lived.
         </li>
       </ul>
 

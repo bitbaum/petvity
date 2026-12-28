@@ -1,19 +1,18 @@
 import type { CheckinProfile } from "@/lib/domain/resident-checkin";
+import { DEMO_ACCOUNT } from "@/lib/config/demo";
 
 /**
- * The resident cast — persistent accounts and pets that live on the platform
- * for real, so every user type is represented with genuine, aging data:
+ * The resident pets: two sample profiles (a cat and a dog) with public pages.
+ * Their daily check-ins are GENERATED from the calendar date by a cron
+ * (lib/domain/resident-checkin.ts), not measured on an animal. Unlike the demo
+ * account (wiped every two hours), their history accumulates: charts lengthen
+ * and vaccination due-dates approach on the true calendar.
  *
- *  - Two tracked pets (cat + dog) whose daily check-ins a cron logs the way
- *    a real owner would. Unlike the demo account (wiped nightly), their
- *    history accumulates: charts lengthen, trends emerge, vaccination
- *    due-dates approach on the true calendar.
- *  - A verified veterinarian and a pet sitter (Find-a-Pro isn't empty).
- *  - A seller with a stocked shop.
- *  - A rescue with an adoption listing.
- *  - Completed bookings with reviews, so ratings render.
+ * Because the data is generated, every public page that shows one of them
+ * says "sample profile" (isSamplePetOwner below), and neither bio may call
+ * the pet or its history real (resident-pet.test.ts).
  *
- * All accounts are passwordless: machine-only, nobody can log into or lock
+ * The accounts are passwordless: machine-only, nobody can log into or lock
  * out the residents.
  */
 
@@ -75,7 +74,7 @@ export const RESIDENT_PETS: ResidentPetDef[] = [
       sex: "male",
       birthDate: "2023-09-03",
       handle: "milo",
-      bio: "Window-sill philosopher and professional sunbeam locator. Logs a check-in every morning — watch a real health history grow, one day at a time.",
+      bio: "Window-sill philosopher and professional sunbeam locator. A sample profile: Petvity generates a check-in for him every morning, to show how a health history builds up.",
     },
     checkin: {
       seedSalt: 0, // original series — keeps Milo's existing history continuous
@@ -95,13 +94,13 @@ export const RESIDENT_PETS: ResidentPetDef[] = [
         name: "Rabies",
         administeredDaysAgo: 100,
         nextDueInDays: 265,
-        vetName: "Dr. Brunner, Kleintierpraxis Wiedikon",
+        vetName: "Sample vet practice",
       },
       {
         name: "FVRCP booster",
         administeredDaysAgo: 330,
         nextDueInDays: 35,
-        vetName: "Dr. Brunner, Kleintierpraxis Wiedikon",
+        vetName: "Sample vet practice",
       },
     ],
     firstRecord: {
@@ -120,7 +119,7 @@ export const RESIDENT_PETS: ResidentPetDef[] = [
       sex: "female",
       birthDate: "2022-11-20",
       handle: "rosie",
-      bio: "Beagle of boundless optimism. Every walk is the best walk that has ever happened. Checked in daily — a real dog, tracked like one.",
+      bio: "Beagle of boundless optimism. Every walk is the best walk that has ever happened. A sample profile: Petvity generates her daily check-ins.",
     },
     checkin: {
       seedSalt: 0x9e3779b9,
@@ -140,19 +139,19 @@ export const RESIDENT_PETS: ResidentPetDef[] = [
         name: "Rabies",
         administeredDaysAgo: 200,
         nextDueInDays: 165,
-        vetName: "Dr. Brunner, Kleintierpraxis Wiedikon",
+        vetName: "Sample vet practice",
       },
       {
         name: "DHPP booster",
         administeredDaysAgo: 320,
         nextDueInDays: 45,
-        vetName: "Dr. Brunner, Kleintierpraxis Wiedikon",
+        vetName: "Sample vet practice",
       },
       {
         name: "Leptospirosis",
         administeredDaysAgo: 320,
         nextDueInDays: 45,
-        vetName: "Dr. Brunner, Kleintierpraxis Wiedikon",
+        vetName: "Sample vet practice",
       },
     ],
     firstRecord: {
@@ -163,3 +162,15 @@ export const RESIDENT_PETS: ResidentPetDef[] = [
     },
   },
 ];
+
+const RESIDENT_EMAILS = new Set(RESIDENT_PETS.map((r) => r.account.email));
+
+/**
+ * True when a pet belongs to an account whose data Petvity writes itself: a
+ * resident (generated daily) or the shared demo account (reseeded every two
+ * hours). Public pages label such a pet as a sample profile.
+ */
+export function isSamplePetOwner(owner: { id: string; email: string | null } | undefined): boolean {
+  if (!owner) return false;
+  return owner.id === DEMO_ACCOUNT.id || (owner.email !== null && RESIDENT_EMAILS.has(owner.email));
+}

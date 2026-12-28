@@ -4,6 +4,12 @@ What changed for the people using Petvity, newest first. Fixes carry the same
 weight as features. Rendered at
 [petvity.orangecat.ch/en/changelog](https://petvity.orangecat.ch/en/changelog).
 
+## 2026-12-28
+
+### Fixed
+
+- **The pages say only what is true.** The profiles of Milo and Rosie said "a real dog" and "a real health history"; they are sample profiles whose check-ins Petvity generates, and they now say so, as does the demo pet Luna. The professionals page said "your clients are already tracking their pets"; it now says the directory is new. The directory, features and about pages no longer speak as if vets were already listed. "The global platform for pet care" became "One place for pet care"; "no third-party sharing" became "never sold, never shared with advertisers"; "All rights reserved" became "Code under the MIT licence"; the features page says online payment is on the roadmap; the home page card is marked as an example. The privacy page now names the Google and GitHub sign-in and error reporting and says how passwords are stored; the cookie page lists the cookie the site really sets.
+
 ## 2026-12-01
 
 ### Fixed
@@ -122,7 +128,7 @@ weight as features. Rendered at
 
 ### Added
 
-- **Milo**, a real pet tracked for real, one day at a time, on the public demo.
+- **Milo**, a sample cat profile with a check-in generated every day, on the public demo.
 
 ## 2026-08-07
 

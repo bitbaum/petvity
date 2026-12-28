@@ -8,15 +8,14 @@ import { refreshSignalCache } from "@/lib/api/signal-cache";
 import { requireCronAuth } from "@/lib/auth/cron";
 
 /**
- * Logs today's check-in for every resident pet — one real row per day each,
- * accumulating history the way a real owner's daily tracking would. Runs
- * from a daily box timer; idempotent (re-runs skip an already-logged day).
+ * Logs today's generated check-in for every resident (sample) pet: one row
+ * per day each, so their history accumulates. Runs from a daily box timer;
+ * idempotent (re-runs skip an already-logged day).
  *
- * On first run it also bootstraps the whole resident community, so every
- * user type has living data: the pet owners and their pets (with a 28-day
- * check-in backfill so charts start alive), a verified vet and sitter,
- * a seller with a stocked shop, a rescue with an adoption listing, and
- * completed bookings with reviews so ratings render.
+ * On first run it also creates the two owner accounts and their pets, with a
+ * 28-day check-in backfill so the charts start with data. On every run it
+ * copies the bio from lib/config/resident-pet.ts onto the pet, so a change to
+ * the words there reaches the public profile.
  */
 
 const BACKFILL_DAYS = 28;
@@ -110,6 +109,10 @@ async function ensureResidentPet(db: Db, def: ResidentPetDef, now: Date) {
         return { petId: pet!.id, date, ...generateResidentCheckin(date, def.checkin) };
       }),
     );
+  } else if (pet.bio !== def.pet.bio) {
+    // The config is the source of the bio; the row is its copy.
+    await db.update(pets).set({ bio: def.pet.bio }).where(eq(pets.id, pet.id));
+    pet = { ...pet, bio: def.pet.bio };
   }
 
   return { owner, pet, bootstrapped };

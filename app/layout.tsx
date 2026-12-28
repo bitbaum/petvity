@@ -8,7 +8,7 @@ import { LOCALE_CONFIG, type LocaleCode } from "@/lib/config/locales";
 import "@bitbaum/chatkit/styles.css";
 import "./globals.css";
 
-const TITLE = `${APP.name} — The global platform for pet care`;
+const TITLE = `${APP.name} — One place for pet care`;
 const DESCRIPTION =
   "Track your pet's health, connect with vets, find pet sitters, and give your animals the life they deserve.";
 

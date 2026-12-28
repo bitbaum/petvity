@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import { getInstance } from "@/lib/db";
-import { pets, healthMetrics, vaccinations } from "@/lib/db/schema";
+import { pets, users, healthMetrics, vaccinations } from "@/lib/db/schema";
 import { and, eq, gte, desc } from "drizzle-orm";
 import { APP, APP_URL } from "@/lib/config/app";
 import { SPECIES_CONFIG } from "@/lib/config/species";
+import { isSamplePetOwner } from "@/lib/config/resident-pet";
 import { SIGNAL_BG_CLASSES, SIGNAL_METRIC_WINDOW_DAYS } from "@/lib/config/pet-signal";
 import { TWIN_STATE_CONFIG } from "@/lib/config/digital-twin";
 import { HEALTH_CHART_WINDOW_DAYS } from "@/lib/config/health-metrics";
@@ -45,6 +46,15 @@ const TWIN_SCALE: Record<string, string[]> = {
 
 type Params = { params: Promise<{ handle: string; locale: string }> };
 
+/** A pet whose data Petvity generates itself (resident or demo account). */
+async function isSamplePet(ownerId: string): Promise<boolean> {
+  const owner = await getInstance().query.users.findFirst({
+    where: eq(users.id, ownerId),
+    columns: { id: true, email: true },
+  });
+  return isSamplePetOwner(owner);
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { handle, locale } = await params;
   const db = getInstance();
@@ -56,10 +66,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const tPub = await getTranslations({ locale, namespace: "public" });
   const speciesLabel = tPub(`species_${pet.species}` as Parameters<typeof tPub>[0]);
+  const sample = await isSamplePet(pet.ownerId);
   const title = `${pet.name} · ${APP.name}`;
   const description =
-    [speciesLabel, pet.breed, pet.bio].filter(Boolean).join(" · ") ||
-    `${pet.name} is on ${APP.name}`;
+    [sample ? tPub("sampleProfileBadge") : null, speciesLabel, pet.breed, pet.bio]
+      .filter(Boolean)
+      .join(" · ") || `${pet.name} is on ${APP.name}`;
 
   return {
     title,
@@ -96,6 +108,7 @@ export default async function PublicPetPage({ params }: Params) {
     where: and(eq(pets.handle, handle), eq(pets.isPublic, true)),
   });
   if (!pet) notFound();
+  const sample = await isSamplePet(pet.ownerId);
 
   const speciesDef = SPECIES_CONFIG[pet.species as SpeciesId];
 
@@ -177,6 +190,11 @@ export default async function PublicPetPage({ params }: Params) {
           <div className="pt-16 pb-6 px-6 text-center">
             <h1 className="font-display font-light text-4xl text-[var(--warm-ink)]">{pet.name}</h1>
             {pet.handle && <p className="text-sm text-[var(--muted)] mb-2">@{pet.handle}</p>}
+            {sample && (
+              <p className="mb-2">
+                <span className="badge badge-neutral">{t("sampleProfileBadge")}</span>
+              </p>
+            )}
             <span className={`${SIGNAL_BG_CLASSES[signal]} mt-1`}>{tSignal(signal)}</span>
             {signal !== "healthy" && (
               <p className="text-xs text-[var(--muted)] mt-1 mb-1">
@@ -192,6 +210,11 @@ export default async function PublicPetPage({ params }: Params) {
                 : ""}
             </p>
             {pet.bio && <p className="mt-4 text-sm text-[var(--ink2)]">{pet.bio}</p>}
+            {sample && (
+              <p className="mt-3 text-xs text-[var(--muted)]">
+                {t("sampleProfileNote", { app: APP.name })}
+              </p>
+            )}
           </div>
 
           {/* Digital twin — only shown when data exists */}
