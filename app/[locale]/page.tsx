@@ -113,7 +113,9 @@ export default async function HomePage({ params }: Params) {
                       </div>
                       <div className="min-w-0">
                         <p className="font-bold text-white text-sm">Buddy</p>
-                        <p className="text-white/60 text-xs truncate">Golden Retriever · 3 yr</p>
+                        <p className="text-white/60 text-xs truncate">
+                          {t("mockExample")} · Golden Retriever · 3 yr
+                        </p>
                       </div>
                     </div>
                     <span className="bg-[var(--green-bg)] text-[var(--green-text)] text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1 flex-shrink-0">

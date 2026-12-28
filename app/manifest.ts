@@ -8,7 +8,7 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Petvity — The global platform for pet care",
+    name: "Petvity — One place for pet care",
     short_name: "Petvity",
     description:
       "Track your pet's health signals, connect with vets and sitters, shop essentials, and manage adoption — all in one place.",

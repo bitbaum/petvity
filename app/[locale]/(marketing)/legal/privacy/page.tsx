@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: `How ${APP.name} collects, uses, and protects your data.`,
 };
 
-const EFFECTIVE_DATE = "October 2, 2026";
+const EFFECTIVE_DATE = "December 28, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -25,12 +25,16 @@ export default function PrivacyPolicyPage() {
         <li>Email address</li>
         <li>Display name (you set this; defaults to your email prefix)</li>
         <li>
-          If you sign up with email: your password, stored only as a bcrypt hash; we never see the
+          If you sign up with email: your password, stored only as a salted hash; we never see the
           plaintext
         </li>
         <li>
           If you sign in with OrangeCat: your OrangeCat account ID, and the name and profile picture
           your OrangeCat account carries
+        </li>
+        <li>
+          If you sign in with Google or GitHub: the account ID and the name the shared sign-in
+          service passes on; we do not keep that provider&apos;s access tokens
         </li>
         <li>Role (pet owner, veterinarian, pet sitter, groomer, or admin)</li>
         <li>Preferred language and email-preferences flags</li>
@@ -97,6 +101,16 @@ export default function PrivacyPolicyPage() {
           and sends us your name, email address, profile picture, and account ID
         </li>
         <li>
+          <strong>The shared bitbaum sign-in</strong> — only if you choose &quot;Continue with
+          Google&quot; or &quot;Continue with GitHub&quot;; you sign in with that provider through
+          this service, and it confirms to us who you are
+        </li>
+        <li>
+          <strong>Sentry</strong> — only while error reporting is switched on: when a page fails,
+          the error, the address of the page and technical details of the request are sent so we can
+          fix it; no account details are attached
+        </li>
+        <li>
           <strong>Loki</strong> — the feedback button on every page, loaded from loki.orangecat.ch;
           only what you choose to send through it (your message, an optional contact address, any
           screenshot you attach) and the address of the page you sent it from reaches Loki
@@ -150,9 +164,10 @@ export default function PrivacyPolicyPage() {
 
       <h2>7. Security</h2>
       <p>
-        Passwords are hashed with bcrypt. All traffic to {APP.name} is served over HTTPS. The
-        database accepts connections only from the server it runs on. No system is perfectly secure
-        — if we ever discover a breach affecting your data, we will notify you without undue delay.
+        Passwords are stored only as salted hashes (scrypt; a password set before November 2026
+        keeps its bcrypt hash). All traffic to {APP.name} is served over HTTPS. The database accepts
+        connections only from the server it runs on. No system is perfectly secure — if we ever
+        discover a breach affecting your data, we will notify you without undue delay.
       </p>
 
       <h2>8. Changes</h2>

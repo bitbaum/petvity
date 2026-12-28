@@ -58,10 +58,10 @@ pre-marketing.
 - **No-friction top of funnel**: a public one-click demo (no account, no
   credit card) and public pet profiles.
 
-**Live proof instead of testimonials.** The homepage links to Milo and Rosie —
-two real resident pets whose daily check-ins are public. Anyone can open a
-profile and watch a real health history grow. The site contains no invented
-reviews, star ratings, or user counts, as policy.
+**Sample profiles instead of testimonials.** Milo and Rosie are two public
+sample profiles; a daily job generates their check-ins, and each profile says
+so. Anyone can open one and see how a health history builds up. The site
+contains no invented reviews, star ratings, or user counts, as policy.
 
 ## Why the Digital Twin is the moat
 
@@ -123,8 +123,8 @@ incumbent doing this — it is distribution, which is what capital is for.
   self-hosted. Health tracking, twin stage 1, shop stack, adoption flow,
   pro booking surfaces, blog engine, admin — all live.
 - Users: **pre-launch. No user or revenue numbers exist, so none are
-  claimed.** The two public pet profiles are the founding team's real
-  animals.
+  claimed.** The two public pet profiles (Milo and Rosie) are sample
+  profiles with generated data.
 - Cost base: the entire platform runs on a single self-hosted server
   alongside sibling products — infrastructure cost is effectively noise.
 
